@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentWorks README pictures</title>
+<!-- Source of every picture in the AgentWorks README.
+     Signature note (Orbit, right-sizing):
+     concept: the project sits at the center and the workflow's stages orbit it; Define is the inner orbit, Deliver the outer one. Stages that always run are fixed; stages that run when needed grow in as a satellite passes and settle back.
+     shape language: thin flat orbits and tracks, round stops (filled = always runs, ring = runs when needed), a faint seed where a conditional stage can grow, one satellite per orbit with a short trail; rounded indigo tiles with a white line glyph for practice and step icons; white cards with a thin line for folders and windows; in the phase pictures, isometric blocks on a track: solid indigo blocks always run, pale outlined blocks grow up from a flat seed when the satellite reaches them; flat colour, no gradients.
+     typeface: Red Hat Display 700 for the wordmark and titles, Red Hat Text 400/500/600 for labels and body, Red Hat Mono 500 for folder and file names.
+     palette logic: ink on a cool off-white, one indigo for everything that moves or always runs, one warm orange only for the warning not to open the cloned folder; dark theme is the same system at night with a lighter indigo.
+     presentation: centered wordmark with orbits around it; stage labels stay small and faint and grow to full size only when the satellite reaches their stop.
+     what it is not: no space scene, no stars, no planets, no rocket, no boxes or text that pop in.
+     Render, from agentworks/.github:
+       stills:  uvx --from playwright --with pillow python -I <frontdoor-core>/scripts/fd.py render assets/source/readme.html --root assets --out assets --items banner-social
+       icons:   uvx --from playwright --with pillow python -I <frontdoor-core>/scripts/fd.py render assets/source/readme.html --root assets --out assets/icons --themes light --items icon-elicitation,icon-requirements,icon-traceability,icon-personas,icon-stories,icon-impact,icon-plan,icon-breakdown,icon-domain,icon-nfr,icon-testing,icon-approval,icon-change,icon-right-size,icon-security,icon-property
+       animated: uvx --from playwright --with pillow python -I <frontdoor-core>/scripts/animate.py --batch assets/source/animate-jobs.json
+     The animated pictures are rendered below 2x to stay under 700 KB per theme. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Mono:wght@500&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="shared.js"></script>
+<link rel="stylesheet" href="shared.css">
+<style>
+  svg text { font-family: "Red Hat Text"; }
+  .lab { font-size: 17px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; }
+  .isolab { font-size: 16px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
+  .glyph { fill: none; stroke: var(--glyph); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .glyph .dot { fill: var(--glyph); stroke: none; }
+  .fg { fill: none; stroke: var(--muted); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .fg .dot { fill: var(--muted); stroke: none; }
+  .fg.hi { stroke: var(--accent); }
+  .fg.warn { stroke: var(--warn); stroke-width: 2.4; }
+  .mono { font-family: "Red Hat Mono"; font-weight: 500; font-size: 17px; fill: var(--muted); }
+  .mono.hi { fill: var(--accent); }
+  .cardname { font-family: "Red Hat Display"; font-weight: 700; font-size: 20px; fill: var(--ink); }
+  .sub { font-size: 15px; font-weight: 500; fill: var(--muted); }
+  .step { font-size: 19px; font-weight: 600; fill: var(--ink); }
+  .stepn { font-size: 15px; font-weight: 700; fill: var(--glyph); }
+  .small { font-size: 15px; font-weight: 600; fill: var(--ink); }
+  .acc { font-size: 15px; font-weight: 600; fill: var(--accent); }
+  .warnt { font-size: 16px; font-weight: 700; fill: var(--warn); }
+  .warns { font-size: 14px; font-weight: 500; fill: var(--ink); }
+
+  /* banner */
+  #banner { width: 1200px; height: 420px; }
+  #banner .center { position: absolute; left: 330px; width: 540px; top: 160px; text-align: center; }
+  .word { font: 700 96px/1 "Red Hat Display"; letter-spacing: -.03em; margin: 0 0 14px; }
+  .tag { font: 400 19px/1.4 "Red Hat Text"; color: var(--muted); }
+
+  /* social preview: the main banner recomposed at 2:1 */
+  #banner-social { width: 640px; height: 320px; }
+  .sword { font-family: "Red Hat Display"; font-weight: 700; font-size: 104px; letter-spacing: -.03em; fill: var(--ink); }
+  .stag { font-size: 22px; font-weight: 400; fill: var(--muted); }
+
+  #get-started { width: 1200px; height: 440px; }
+  #skills { width: 1200px; height: 500px; }
+  .cmd { font-family: "Red Hat Mono"; font-weight: 500; font-size: 19px; fill: var(--ink); }
+  #what { width: 1200px; height: 380px; }
+  #phase-define { width: 1200px; height: 340px; }
+  #phase-deliver { width: 1200px; height: 470px; }
+
+  /* practices section banner */
+  #practices { width: 1200px; height: 320px; }
+  #practices .text { position: absolute; left: 56px; top: 96px; width: 600px; }
+  #practices .title { font: 700 52px/1.05 "Red Hat Display"; letter-spacing: -.02em; margin: 0 0 16px; }
+  #practices .psub { font: 400 20px/1.4 "Red Hat Text"; color: var(--muted); }
+
+  /* icons: one rounded tile, theme neutral, transparent outside the tile */
+  .icon { width: 32px; height: 32px; background: transparent; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="var(--orbit2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <symbol id="g-elicitation" viewBox="0 0 24 24"><path d="M4 4.5h16v11.5H11l-4.5 4v-4H4z"/><path d="M10 8.6a2.1 2.1 0 1 1 3.1 1.8c-.7.4-1.1.9-1.1 1.7"/><circle class="dot" cx="12" cy="13.9" r="1"/></symbol>
+    <symbol id="g-requirements" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h7M9 15h7M9 18.5h4"/></symbol>
+    <symbol id="g-traceability" viewBox="0 0 24 24"><path d="M10.2 13.8a3.9 3.9 0 0 1 0-5.5l2.4-2.4a3.9 3.9 0 0 1 5.5 5.5l-1.3 1.3"/><path d="M13.8 10.2a3.9 3.9 0 0 1 0 5.5l-2.4 2.4a3.9 3.9 0 0 1-5.5-5.5l1.3-1.3"/></symbol>
+    <symbol id="g-personas" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-4 3.1-6.6 7-6.6s7 2.6 7 6.6"/></symbol>
+    <symbol id="g-stories" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/><path d="M8.5 8.5h7M8.5 12h5"/></symbol>
+    <symbol id="g-impact" viewBox="0 0 24 24"><circle class="dot" cx="12" cy="12" r="2.2"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="g-plan" viewBox="0 0 24 24"><path d="M4 3.5v17"/><path d="M7.5 7h7M10 12h9M7.5 17h6" stroke-width="3"/></symbol>
+    <symbol id="g-breakdown" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="4.6" rx="1"/><path d="M12 7.6v3.2M5.8 10.8h12.4M5.8 10.8v3M12 10.8v3M18.2 10.8v3"/><rect x="3.3" y="13.8" width="5" height="4.6" rx="1"/><rect x="9.5" y="13.8" width="5" height="4.6" rx="1"/><rect x="15.7" y="13.8" width="5" height="4.6" rx="1"/></symbol>
+    <symbol id="g-domain" viewBox="0 0 24 24"><rect x="3" y="3.5" width="8" height="6" rx="1.2"/><rect x="13" y="14.5" width="8" height="6" rx="1.2"/><path d="M11 6.5h3.5a1.5 1.5 0 0 1 1.5 1.5v6.5"/><path d="M7 9.5v4.5a1.5 1.5 0 0 0 1.5 1.5h4.5"/></symbol>
+    <symbol id="g-nfr" viewBox="0 0 24 24"><path d="M3.8 17.5a8.2 8.2 0 1 1 16.4 0"/><path d="M12 17.5l4.2-5.2"/><circle class="dot" cx="12" cy="17.5" r="1.6"/></symbol>
+    <symbol id="g-testing" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.2L5.2 17.6A2.2 2.2 0 0 0 7.1 21h9.8a2.2 2.2 0 0 0 1.9-3.4L14 9.2V3"/><path d="M7.4 15h9.2"/></symbol>
+    <symbol id="g-approval" viewBox="0 0 24 24"><path d="M8.5 4.5H6v16.5h12V4.5h-2.5"/><rect x="8.5" y="3" width="7" height="3.2" rx="1"/><path d="M9 13.5l2.2 2.2 4.3-4.4"/></symbol>
+    <symbol id="g-change" viewBox="0 0 24 24"><path d="M19.5 10.5A7.8 7.8 0 0 0 6 6.8L4.5 8.5"/><path d="M4.5 4.2v4.3h4.3"/><path d="M4.5 13.5A7.8 7.8 0 0 0 18 17.2l1.5-1.7"/><path d="M19.5 19.8v-4.3h-4.3"/></symbol>
+    <symbol id="g-right-size" viewBox="0 0 24 24"><path d="M6 20v-5M12 20v-9M18 20V5" stroke-width="3.2"/></symbol>
+    <symbol id="g-security" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><path d="M12 14.4v2.4"/></symbol>
+    <symbol id="g-property" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle class="dot" cx="8.6" cy="8.6" r="1.3"/><circle class="dot" cx="15.4" cy="8.6" r="1.3"/><circle class="dot" cx="12" cy="12" r="1.3"/><circle class="dot" cx="8.6" cy="15.4" r="1.3"/><circle class="dot" cx="15.4" cy="15.4" r="1.3"/></symbol>
+    <symbol id="g-scan" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="g-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/><path d="M13.3 5l-2.6 14"/></symbol>
+    <symbol id="g-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+    <symbol id="g-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+    <symbol id="g-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="g-tree" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="4.5" rx="1"/><rect x="13" y="10" width="7.5" height="4.5" rx="1"/><rect x="13" y="16.5" width="7.5" height="4.5" rx="1"/><path d="M6.5 8v10.7H13M6.5 12.2H13"/></symbol>
+    <symbol id="g-layers" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.3L12 12 3.5 7.8z"/><path d="M3.5 12l8.5 4.2 8.5-4.2"/><path d="M3.5 16.2l8.5 4.3 8.5-4.3"/></symbol>
+    <symbol id="g-tune" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="g-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><circle class="dot" cx="7.6" cy="7.2" r="1.1"/><circle class="dot" cx="7.6" cy="16.7" r="1.1"/></symbol>
+  </defs>
+</svg>
+<div class="sheet">
+
+<!-- README hero, animated -->
+<div class="item" id="banner">
+  <svg width="1200" height="420" viewBox="0 0 1200 420" style="position:absolute;inset:0" fill="none" id="b-art"></svg>
+  <div class="center">
+    <div class="word">AgentWorks</div>
+    <div class="tag">A flexible software workflow that shapes itself<br>around what your project actually needs.</div>
+  </div>
+</div>
+
+<!-- GitHub social preview: the main banner recomposed at 2:1, still, uploaded by hand in Settings -->
+<div class="item" id="banner-social" data-social>
+  <svg data-bleed width="640" height="320" viewBox="0 0 1200 600" style="position:absolute;inset:0" fill="none" id="s-art"></svg>
+</div>
+
+<!-- Get started, animated: clone, copy .kiro/ into an existing or a new project, open that project in Kiro -->
+<div class="item" id="get-started">
+  <svg width="1200" height="440" viewBox="0 0 1200 440" style="position:absolute;inset:0" fill="none" id="gs-art"></svg>
+</div>
+
+<!-- awsketch skill, animated: the install command lands the skill in the project's .kiro/skills/ -->
+<div class="item" id="skills">
+  <svg width="1200" height="500" viewBox="0 0 1200 500" style="position:absolute;inset:0" fill="none" id="sk-art"></svg>
+</div>
+
+<!-- What it is, animated: a delivery team's path instead of going straight to code -->
+<div class="item" id="what">
+  <svg width="1200" height="380" viewBox="0 0 1200 380" style="position:absolute;inset:0" fill="none" id="w-art"></svg>
+</div>
+
+<!-- How it works, one animated isometric picture per phase -->
+<div class="item" id="phase-define">
+  <svg width="1200" height="340" viewBox="0 0 1200 340" style="position:absolute;inset:0" fill="none" id="pd-art"></svg>
+</div>
+<div class="item" id="phase-deliver">
+  <svg width="1200" height="470" viewBox="0 0 1200 470" style="position:absolute;inset:0" fill="none" id="pv-art"></svg>
+</div>
+
+<!-- Section banner for the BA and PM practices, animated -->
+<div class="item" id="practices">
+  <svg width="1200" height="320" viewBox="0 0 1200 320" style="position:absolute;inset:0" fill="none" id="p-art"></svg>
+  <div class="text">
+    <div class="title">Works like a BA and a PM</div>
+    <div class="psub">Analyst and project manager practices, written<br>into the stages of the workflow.</div>
+  </div>
+</div>
+
+<!-- Section icons, one per practice -->
+<div class="item icon" id="icon-elicitation" data-finish="transparent"></div>
+<div class="item icon" id="icon-requirements" data-finish="transparent"></div>
+<div class="item icon" id="icon-traceability" data-finish="transparent"></div>
+<div class="item icon" id="icon-personas" data-finish="transparent"></div>
+<div class="item icon" id="icon-stories" data-finish="transparent"></div>
+<div class="item icon" id="icon-impact" data-finish="transparent"></div>
+<div class="item icon" id="icon-plan" data-finish="transparent"></div>
+<div class="item icon" id="icon-breakdown" data-finish="transparent"></div>
+<div class="item icon" id="icon-domain" data-finish="transparent"></div>
+<div class="item icon" id="icon-nfr" data-finish="transparent"></div>
+<div class="item icon" id="icon-testing" data-finish="transparent"></div>
+<div class="item icon" id="icon-approval" data-finish="transparent"></div>
+<div class="item icon" id="icon-change" data-finish="transparent"></div>
+<div class="item icon" id="icon-right-size" data-finish="transparent"></div>
+<div class="item icon" id="icon-security" data-finish="transparent"></div>
+<div class="item icon" id="icon-property" data-finish="transparent"></div>
+
+</div>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg', rad = d => d * Math.PI / 180;
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const f1 = n => n.toFixed(1);
+  function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  function txt(parent, x, y, s, cls, anchor) { const t = el('text', {x, y, class: cls, 'text-anchor': anchor || 'start'}, parent); t.textContent = s; return t; }
+  function tile(parent, x, y, size, glyph) {
+    const g = el('g', {transform: `translate(${x} ${y})`}, parent);
+    el('rect', {width: size, height: size, rx: size / 4, fill: 'var(--tile)'}, g);
+    const pad = size * 0.19;
+    el('use', {href: '#g-' + glyph, x: pad, y: pad, width: size - 2 * pad, height: size - 2 * pad, class: 'glyph'}, g);
+    return g;
+  }
+  const icon = (parent, glyph, x, y, size, cls) => el('use', {href: '#g-' + glyph, x, y, width: size, height: size, class: cls}, parent);
+  const card = (parent, x, y, w, h) => el('rect', {x, y, width: w, height: h, rx: 16, fill: 'var(--card)', stroke: 'var(--cardline)', 'stroke-width': 1.5}, parent);
+  function stepChip(parent, x, y, n, label) {
+    el('circle', {cx: x + 14, cy: y, r: 14, fill: 'var(--tile)'}, parent);
+    txt(parent, x + 14, y + 5, String(n), 'stepn', 'middle');
+    txt(parent, x + 38, y + 7, label, 'step');
+  }
+  const trailDots = (parent, n, r0) => Array.from({length: n}, (_, i) => el('circle', {r: r0 - i * (r0 - 1.5) / n, fill: 'var(--accent)', opacity: 1 - i * 0.15}, parent));
+  function multiline(parent, x, y, lines, cls, anchor, lh) { lines.forEach((l, i) => txt(parent, x, y + i * (lh || 19), l, cls, anchor)); }
+
+  // ---------- orbit scene: shared by the animated banner and the social preview ----------
+  // stages in workflow order, placed clockwise; labels only on the stages that always run
+  function orbitScene(svg, CX, CY, R) {
+    for (const o of ['outer', 'inner']) el('ellipse', {cx: CX, cy: CY, rx: R[o][0], ry: R[o][1], stroke: 'var(--orbit)', 'stroke-width': 2}, svg);
+    const pt = (o, deg) => [CX + R[o][0] * Math.cos(rad(deg)), CY + R[o][1] * Math.sin(rad(deg))];
+    const stops = [
+      {o: 'inner', a: 152, on: 1, l: 'Workspace Scan', dx: -16, dy: 6, anc: 'end'},
+      {o: 'inner', a: 186, on: 0},
+      {o: 'inner', a: 214, on: 1, l: 'Requirements Analysis', dx: -16, dy: 0, anc: 'end'},
+      {o: 'inner', a: 244, on: 0},
+      {o: 'inner', a: 272, on: 1, l: 'Delivery Planning', dx: 0, dy: -18, anc: 'middle'},
+      {o: 'inner', a: 302, on: 0},
+      {o: 'inner', a: 332, on: 0},
+      {o: 'outer', a: 300, on: 0}, {o: 'outer', a: 326, on: 0}, {o: 'outer', a: 352, on: 0}, {o: 'outer', a: 18, on: 0},
+      {o: 'outer', a: 42, on: 1, l: 'Implementation', dx: -18, dy: 22, anc: 'end'},
+      {o: 'outer', a: 72, on: 1, l: 'Build and Verify', dx: 0, dy: -20, anc: 'middle'},
+    ];
+    const start = {inner: 152, outer: 296};
+    const gT = el('g', {}, svg), gS = el('g', {}, svg), gL = el('g', {}, svg);
+    const wrap = d => ((d % 360) + 540) % 360 - 180;
+    for (const s of stops) {
+      [s.x, s.y] = pt(s.o, s.a);
+      if (s.on) s.el = el('circle', {cx: s.x, cy: s.y, r: 9, fill: 'var(--accent)'}, gS);
+      else {
+        el('circle', {cx: s.x, cy: s.y, r: 2.5, fill: 'var(--orbit2)'}, gS);
+        s.el = el('circle', {cx: s.x, cy: s.y, r: 0, fill: 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 2.4}, gS);
+        // the first time this orbit's satellite reaches the stop in a loop, and the second time one lap later
+        s.A1 = start[s.o] + ((s.a - start[s.o]) % 360 + 360) % 360; s.A2 = s.A1 + 360;
+      }
+      if (s.l) { s.ax = s.x + s.dx; s.ay = s.y + s.dy + 6; s.t = el('text', {x: s.ax, y: s.ay, 'text-anchor': s.anc, class: 'lab'}, gL); s.t.textContent = s.l; }
+    }
+    const sats = ['inner', 'outer'].map(o => ({o, dots: trailDots(gT, 6, 6.5)}));
+    // t is the position in the loop; still = true draws every label at full size and every conditional stage grown in
+    return function (t, still) {
+      // two laps per loop: the first grows the conditional stages in, the second lets them settle back to their seeds
+      const head = {};
+      for (const s of sats) {
+        const a = start[s.o] + 720 * t; head[s.o] = a;
+        s.dots.forEach((d, i) => { const [x, y] = pt(s.o, a - i * 3.5); d.setAttribute('cx', f1(x)); d.setAttribute('cy', f1(y)); });
+      }
+      for (const s of stops) {
+        if (s.on) {
+          // a label stays small and faint until the satellite's head touches the edge of its stop (about 4 degrees before
+          // the stop's center on these orbits), is full size while the trail passes over the stop, then fades back
+          const d = wrap(head[s.o] - s.a);
+          const g = still ? 1 : d < -4 ? 0 : d < 2 ? ease((d + 4) / 6) : d < 24 ? 1 : ease(1 - (d - 24) / 40);
+          const k = 0.7 + 0.3 * g;
+          s.t.setAttribute('transform', `translate(${f1(s.ax)} ${f1(s.ay)}) scale(${k.toFixed(3)}) translate(${f1(-s.ax)} ${f1(-s.ay)})`);
+          s.t.setAttribute('opacity', (0.32 + 0.68 * g).toFixed(3));
+          continue;
+        }
+        const a = head[s.o], g = still ? 1 : ease((a - s.A1) / 24) - ease((a - s.A2) / 24);
+        s.el.setAttribute('r', (7 * g).toFixed(2)); s.el.setAttribute('stroke-width', (2.4 * Math.min(1, g * 2)).toFixed(2));
+      }
+    };
+  }
+
+  // ---------- banner ----------
+  {
+    const draw = orbitScene(document.getElementById('b-art'), 600, 215, {outer: [540, 186], inner: [400, 140]});
+    window.drawBanner = t => draw(t, false);
+    drawBanner(0.3);
+  }
+
+  // ---------- social preview: the banner's composition at 1280x640, every stage shown, labels at full size ----------
+  {
+    const svg = document.getElementById('s-art');
+    el('rect', {width: 1200, height: 600, fill: 'var(--paper)'}, svg);
+    const draw = orbitScene(svg, 600, 300, {outer: [530, 258], inner: [392, 192]});
+    draw(0.06, true);
+    txt(svg, 600, 312, 'AgentWorks', 'sword', 'middle');
+    txt(svg, 600, 366, 'A flexible software workflow that shapes itself', 'stag', 'middle');
+    txt(svg, 600, 396, 'around what your project actually needs.', 'stag', 'middle');
+  }
+
+  // ---------- get started, animated: the arrow bodies flow and the warning pulses ----------
+  {
+    const svg = document.getElementById('gs-art');
+    const flows = [];
+    const flow = d => flows.push(el('path', {d, stroke: 'var(--accent)', 'stroke-width': 2.4, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', 'marker-end': 'url(#arr)'}, svg));
+    // one folder card: header, a caption, then rows of [glyph, name, highlighted]
+    function folder(x, y, w, name, caption, rows) {
+      const h = 98 + rows.length * 38 - 14;
+      card(svg, x, y, w, h);
+      icon(svg, 'folder', x + 20, y + 18, 26, 'fg hi');
+      txt(svg, x + 56, y + 38, name, 'cardname');
+      txt(svg, x + 20, y + 68, caption, 'sub');
+      const ys = rows.map((r, i) => {
+        const cy = y + 98 + i * 38;
+        if (r[2]) el('rect', {x: x + 12, y: cy - 16, width: w - 24, height: 32, rx: 8, fill: 'var(--soft)'}, svg);
+        icon(svg, r[0], x + 24, cy - 10, 20, 'fg' + (r[2] ? ' hi' : ''));
+        txt(svg, x + 54, cy + 6, r[1], 'mono' + (r[2] ? ' hi' : ''));
+        return cy;
+      });
+      return {h, ys};
+    }
+    stepChip(svg, 40, 46, 1, 'Clone this repository');
+    const A = folder(40, 90, 290, 'agentworks', 'cloned outside your project', [['folder', '.github/'], ['folder', '.kiro/', 1], ['file', 'README.md']]);
+    // the warning not to open the cloned folder itself, in the one warm colour of the set
+    const WY = 90 + A.h + 22;
+    el('rect', {x: 40, y: WY, width: 290, height: 72, rx: 14, fill: 'var(--warnsoft)', stroke: 'var(--warn)', 'stroke-width': 1.8}, svg);
+    const pulse = el('circle', {cx: 74, cy: WY + 36, r: 14, fill: 'none', stroke: 'var(--warn)', 'stroke-width': 2}, svg);
+    icon(svg, 'no', 60, WY + 22, 28, 'fg warn');
+    txt(svg, 102, WY + 31, 'Do not open this in Kiro', 'warnt');
+    txt(svg, 102, WY + 54, 'Open your project instead.', 'warns');
+
+    stepChip(svg, 470, 46, 2, 'Copy .kiro/ into your project');
+    const B1 = folder(470, 90, 320, 'your-project', 'an existing project', [['folder', '.kiro/', 1], ['folder', 'src/']]);
+    const B2 = folder(470, 272, 320, 'new-project', 'or a new, empty folder', [['folder', '.kiro/', 1]]);
+    const ky = A.ys[1];
+    flow(`M330 ${ky} C 400 ${ky}, 400 ${B1.ys[0]}, 476 ${B1.ys[0]}`);
+    flow(`M330 ${ky} C 400 ${ky}, 400 ${B2.ys[0]}, 476 ${B2.ys[0]}`);
+
+    stepChip(svg, 880, 46, 3, 'Open your project in Kiro');
+    const W = {x: 880, y: 90, w: 280, h: 306};
+    card(svg, W.x, W.y, W.w, W.h);
+    for (let i = 0; i < 3; i++) el('circle', {cx: W.x + 22 + i * 16, cy: W.y + 22, r: 4.5, fill: 'var(--orbit)'}, svg);
+    txt(svg, W.x + 84, W.y + 28, 'Kiro', 'small');
+    txt(svg, W.x + W.w - 18, W.y + 28, 'your-project', 'mono', 'end').setAttribute('font-size', '15');
+    el('path', {d: `M${W.x} ${W.y + 44} H${W.x + W.w}`, stroke: 'var(--cardline)', 'stroke-width': 1.5}, svg);
+    // the request typed in the chat, then the workflow's first stage
+    el('rect', {x: W.x + 92, y: W.y + 64, width: 168, height: 58, rx: 14, fill: 'var(--soft)'}, svg);
+    el('rect', {x: W.x + 108, y: W.y + 80, width: 136, height: 8, rx: 4, fill: 'var(--accent)', opacity: .45}, svg);
+    el('rect', {x: W.x + 108, y: W.y + 98, width: 92, height: 8, rx: 4, fill: 'var(--accent)', opacity: .45}, svg);
+    txt(svg, W.x + 260, W.y + 140, 'what you want built', 'sub', 'end');
+    el('circle', {cx: W.x + 30, cy: W.y + 184, r: 9, fill: 'var(--accent)'}, svg);
+    txt(svg, W.x + 50, W.y + 190, 'Workspace Scan', 'small');
+    [200, 150, 176].forEach((w, i) => el('rect', {x: W.x + 22, y: W.y + 216 + i * 20, width: w, height: 8, rx: 4, fill: 'var(--orbit)'}, svg));
+    flow(`M790 ${90 + B1.h / 2} C 836 ${90 + B1.h / 2}, 836 ${W.y + 120}, 872 ${W.y + 120}`);
+    flow(`M790 ${272 + B2.h / 2} C 836 ${272 + B2.h / 2}, 836 ${W.y + 190}, 872 ${W.y + 190}`);
+    window.drawGetStarted = function (t) {
+      // the dashes move 8 periods of the 9 px pattern per loop, so the loop is seamless
+      const off = f1(-72 * t);
+      flows.forEach(p => p.setAttribute('stroke-dashoffset', off));
+      const p = clamp(t / 0.45);
+      pulse.setAttribute('r', f1(14 + 22 * ease(p)));
+      pulse.setAttribute('opacity', (p >= 1 ? 0 : 0.7 * (1 - p)).toFixed(3));
+    };
+    drawGetStarted(0.12);
+  }
+
+  // ---------- awsketch skill, animated: a satellite carries the install from the terminal into .kiro/skills/ ----------
+  {
+    const svg = document.getElementById('sk-art');
+    // the awsketch wordmark stands in for the name; it has no descender, so its bottom edge sits on the text baseline
+    const logoSrc = document.documentElement.dataset.theme === 'dark' ? '../awsketch-logo-dark.webp' : '../awsketch-logo.webp';
+    const LOGO_RATIO = 1732 / 338;
+    const logo = (x, baseline, h) => { el('image', {href: logoSrc, x, y: baseline - h, height: h, width: f1(h * LOGO_RATIO)}, svg); return x + h * LOGO_RATIO; };
+    const winHead = (x, y, w, title, right) => {
+      for (let i = 0; i < 3; i++) el('circle', {cx: x + 22 + i * 16, cy: y + 22, r: 4.5, fill: 'var(--orbit)'}, svg);
+      txt(svg, x + 84, y + 28, title, 'small');
+      if (right) txt(svg, x + w - 18, y + 28, right, 'mono', 'end').setAttribute('font-size', '15');
+      el('path', {d: `M${x} ${y + 44} H${x + w}`, stroke: 'var(--cardline)', 'stroke-width': 1.5}, svg);
+    };
+    // the terminal, with the full command always readable
+    const T = {x: 40, y: 36, w: 1120, h: 104};
+    card(svg, T.x, T.y, T.w, T.h);
+    winHead(T.x, T.y, T.w, 'Terminal', 'in your-project');
+    txt(svg, T.x + 28, T.y + 82, '$', 'cmd').setAttribute('fill', 'var(--muted)');
+    const cmd = txt(svg, T.x + 52, T.y + 82, 'npx skills add the-khiem7/AWSketch -a kiro-cli -s awsketch -y', 'cmd');
+    const caret = el('rect', {x: 0, y: T.y + 66, width: 10, height: 21, rx: 2, fill: 'var(--accent)'}, svg);
+
+    // the project after Get started and this command
+    const F = {x: 40, y: 176, w: 440};
+    const rows = [
+      ['folder', '.kiro/', 0], ['folder', 'agentworks/', 1, 'from AgentWorks'], ['folder', 'steering/', 1, 'from AgentWorks'],
+      ['folder', 'skills/', 1], ['folder', 'awsketch/', 2, 'the skill'], ['file', 'skills-lock.json', 0, 'install record'],
+    ];
+    card(svg, F.x, F.y, F.w, 100 + (rows.length - 1) * 32 + 30);
+    icon(svg, 'folder', F.x + 20, F.y + 18, 26, 'fg hi');
+    txt(svg, F.x + 56, F.y + 38, 'your-project', 'cardname');
+    txt(svg, F.x + 20, F.y + 68, 'after Get started and this command', 'sub');
+    const hi = {};
+    rows.forEach(([g, name, ind, tag], i) => {
+      const cy = F.y + 100 + i * 32, ix = F.x + 24 + ind * 26;
+      if (name === 'awsketch/' || name === 'skills-lock.json') hi[name] = {cy, bar: el('rect', {x: F.x + 12, y: cy - 15, width: F.w - 24, height: 30, rx: 8, fill: 'var(--soft)', opacity: 0}, svg)};
+      const on = i >= 3;
+      icon(svg, g, ix, cy - 10, 20, 'fg' + (on ? ' hi' : ''));
+      if (name === 'awsketch/') txt(svg, logo(ix + 30, cy + 6, 15) + 2, cy + 6, '/', 'mono hi');
+      else txt(svg, ix + 30, cy + 6, name, 'mono' + (on ? ' hi' : ''));
+      if (tag) txt(svg, F.x + F.w - 20, cy + 5, tag, 'sub', 'end');
+    });
+
+    // the road the install takes: out of the terminal, down into .kiro/skills/awsketch/
+    const ay = hi['awsketch/'].cy;
+    const road = el('path', {d: `M540 ${T.y + T.h} V${ay - 32} Q540 ${ay} 508 ${ay} H488`, stroke: 'var(--orbit)', 'stroke-width': 2.4, 'marker-end': 'url(#arr2)'}, svg);
+    const dots = trailDots(el('g', {}, svg), 6, 6.5);
+    const L = road.getTotalLength();
+
+    // Kiro then picks the skill up for AWS architecture diagrams only
+    const K = {x: 620, y: 176, w: 540, h: 290};
+    card(svg, K.x, K.y, K.w, K.h);
+    winHead(K.x, K.y, K.w, 'Kiro', 'your-project');
+    txt(svg, K.x + 28, K.y + 76, 'Kiro loads every skill in .kiro/skills/', 'sub');
+    const ringA = el('rect', {x: K.x + 16, y: K.y + 92, width: K.w - 32, height: 68, rx: 16, fill: 'var(--soft)', stroke: 'var(--accent)', 'stroke-width': 2.2, opacity: 0}, svg);
+    tile(svg, K.x + 28, K.y + 100, 52, 'layers');
+    txt(svg, K.x + 100, K.y + 122, 'AWS architecture diagram', 'step');
+    txt(svg, logo(K.x + 100, K.y + 146, 12) + 5, K.y + 146, 'draws it as an interactive HTML page', 'sub');
+    tile(svg, K.x + 28, K.y + 184, 52, 'tree');
+    txt(svg, K.x + 100, K.y + 206, 'Every other diagram', 'step');
+    txt(svg, K.x + 100, K.y + 230, 'drawn in text, as before', 'sub');
+    txt(svg, K.x + 28, K.y + 270, 'Without awsketch, every diagram is drawn in text.', 'sub');
+
+    window.drawSkills = function (t) {
+      caret.setAttribute('x', f1(T.x + 52 + cmd.getComputedTextLength() + 4));
+      caret.setAttribute('opacity', Math.floor(t * 8) % 2 ? '0.15' : '1');
+      // the satellite leaves the terminal, runs the road, and the skill lights up where it lands
+      const p = clamp((t - 0.06) / 0.3);
+      dots.forEach((d, i) => {
+        const at = road.getPointAtLength(Math.max(0, p * L - i * 9));
+        d.setAttribute('cx', f1(at.x)); d.setAttribute('cy', f1(at.y));
+        d.setAttribute('opacity', (p > 0 && p < 1 ? 1 - i * 0.15 : 0).toFixed(3));
+      });
+      const fade = 1 - ease((t - 0.88) / 0.1);
+      hi['awsketch/'].bar.setAttribute('opacity', (ease((t - 0.34) / 0.06) * fade).toFixed(3));
+      hi['skills-lock.json'].bar.setAttribute('opacity', (ease((t - 0.42) / 0.06) * fade).toFixed(3));
+      ringA.setAttribute('opacity', (ease((t - 0.5) / 0.08) * fade).toFixed(3));
+    };
+    drawSkills(0.6);
+    // the caret sits after the command, measured again once the mono face has loaded
+    document.fonts.ready.then(() => drawSkills(0.6));
+  }
+
+  // ---------- what it is, animated: a satellite travels from the request to the code, lighting each step it reaches ----------
+  {
+    const svg = document.getElementById('w-art'), Y = 192;
+    // the shortcut it does not take
+    el('path', {d: `M115 146 C 115 64, 1090 64, 1090 146`, stroke: 'var(--orbit2)', 'stroke-width': 2, 'stroke-dasharray': '6 8'}, svg);
+    el('rect', {x: 478, y: 72, width: 250, height: 36, rx: 18, fill: 'var(--paper)'}, svg);
+    icon(svg, 'no', 492, 79, 22, 'fg');
+    txt(svg, 522, 96, 'Not straight to code', 'sub');
+    // the request and the result
+    el('path', {d: `M58 ${Y - 42} H172 a18 18 0 0 1 18 18 V${Y + 24} a18 18 0 0 1 -18 18 H86 l-22 18 v-18 h-6 a18 18 0 0 1 -18 -18 V${Y - 24} a18 18 0 0 1 18 -18z`, fill: 'var(--soft)'}, svg);
+    txt(svg, 115, Y - 4, 'Your', 'small', 'middle');
+    txt(svg, 115, Y + 16, 'request', 'small', 'middle');
+    const codeRing = el('rect', {x: 1014, y: Y - 48, width: 152, height: 96, rx: 20, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3, opacity: 0}, svg);
+    card(svg, 1020, Y - 42, 140, 84);
+    icon(svg, 'code', 1072, Y - 30, 36, 'fg hi');
+    txt(svg, 1090, Y + 30, 'Code', 'small', 'middle');
+    // the path a delivery team takes, with an approval gate after each stage from the requirements on
+    el('path', {d: `M190 ${Y} H1020`, stroke: 'var(--orbit)', 'stroke-width': 2.4}, svg);
+    // everything is written down in the project
+    el('rect', {x: 226, y: 300, width: 774, height: 44, rx: 12, fill: 'var(--soft)'}, svg);
+    icon(svg, 'folder', 244, 310, 24, 'fg hi');
+    txt(svg, 278, 328, 'agentworks-docs/', 'mono hi');
+    txt(svg, 450, 328, 'every request and answer, written down in your project', 'sub');
+    const steps = [['scan', 'Scan'], ['elicitation', 'Ask'], ['requirements', 'Specify'], ['plan', 'Plan'], ['domain', 'Design'], ['code', 'Implement'], ['testing', 'Build and test']];
+    const S = 52, items = [], gates = [];
+    // the satellite runs under the tiles, so a tile it passes keeps its glyph readable
+    const dots = trailDots(el('g', {}, svg), 7, 7);
+    const gate = (x, y) => {
+      const c = el('circle', {cx: x, cy: y, r: 11, fill: 'var(--paper)', stroke: 'var(--accent)', 'stroke-width': 2.2}, svg);
+      const k = el('path', {d: `M${x - 4.5} ${y + .5}l3 3 6 -6.5`, stroke: 'var(--accent)', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
+      return {x, c, k};
+    };
+    steps.forEach(([g, l], i) => {
+      const x = 262 + i * 108;
+      el('path', {d: `M${x} ${Y + 62} V300`, stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': '1 6', 'stroke-linecap': 'round', opacity: .7}, svg);
+      const ring = el('rect', {x: x - S / 2 - 7, y: Y - S / 2 - 7, width: S + 14, height: S + 14, rx: 19, fill: 'var(--soft)', stroke: 'var(--accent)', 'stroke-width': 2.6, opacity: 0}, svg);
+      const t = el('g', {}, svg);
+      tile(t, -S / 2, -S / 2, S, g);
+      txt(svg, x, Y + 50, l, 'small', 'middle');
+      const drop = el('circle', {cx: x, cy: Y + 62, r: 5, fill: 'var(--accent)', opacity: 0}, svg);
+      items.push({x, ring, t, drop});
+      if (i >= 2) gates.push(gate(x + 54, Y));
+    });
+    gate(60, 322);
+    txt(svg, 80, 328, 'your approval', 'sub');
+    const X0 = 196, X1 = 1014, T1 = 0.8;
+    window.drawWhat = function (t) {
+      // the satellite runs from the request to the code in the first 80 percent of the loop, then everything fades back
+      const fade = 1 - ease((t - 0.88) / 0.1);
+      const p = clamp(t / T1), hx = X0 + (X1 - X0) * p;
+      dots.forEach((d, i) => {
+        const x = Math.max(X0, hx - i * 9);
+        d.setAttribute('cx', f1(x)); d.setAttribute('cy', Y);
+        d.setAttribute('opacity', ((1 - i * 0.15) * ease(t / 0.03) * fade).toFixed(3));
+      });
+      for (const it of items) {
+        // the step lights up when the satellite reaches its tile and stays lit; its result drops into agentworks-docs/
+        const d = hx - (it.x - S / 2 - 6);
+        const g = ease(d / 24) * fade, pulse = d > 0 && d < 60 ? Math.sin(Math.PI * d / 60) : 0;
+        it.ring.setAttribute('opacity', g.toFixed(3));
+        it.t.setAttribute('transform', `translate(${it.x} ${f1(Y - 4 * pulse)})`);
+        const q = clamp((hx - it.x) / 150);
+        it.drop.setAttribute('cy', f1(Y + 62 + (300 - Y - 66) * ease(q)));
+        it.drop.setAttribute('opacity', (q > 0 && q < 1 ? Math.min(1, q * 6, (1 - q) * 6) : 0).toFixed(3));
+      }
+      for (const g of gates) {
+        const on = ease((hx - g.x + 10) / 14) * fade;
+        g.c.setAttribute('fill', on > 0.5 ? 'var(--accent)' : 'var(--paper)');
+        g.k.setAttribute('stroke', on > 0.5 ? 'var(--glyph)' : 'var(--accent)');
+      }
+      codeRing.setAttribute('opacity', (ease((hx - 1000) / 14) * fade).toFixed(3));
+    };
+    drawWhat(0.6);
+  }
+
+  // ---------- isometric helpers for the phase pictures ----------
+  // A block stands on a ground point (gx, gy); a is its half side in ground units, h its height in px.
+  const IC = 0.866, IS = 0.5;
+  const isoP = (gx, gy, u, v, z) => [gx + (u - v) * IC, gy + (u + v) * IS - z];
+  const poly = pts => pts.map(p => p.map(f1).join(' ')).join(' ');
+  function pad(g, gx, gy, a, fill) {
+    el('polygon', {points: poly([isoP(gx, gy, -a, -a, 0), isoP(gx, gy, a, -a, 0), isoP(gx, gy, a, a, 0), isoP(gx, gy, -a, a, 0)]), fill: fill || 'var(--soft)'}, g);
+  }
+  // kind: 'on' always runs (solid indigo), 'cond' runs when needed (pale, outlined)
+  function block(g, gx, gy, a, h, kind, glyph, glyphOpacity) {
+    g.textContent = '';
+    const P = (u, v, z) => isoP(gx, gy, u, v, z);
+    const top = [P(-a, -a, h), P(a, -a, h), P(a, a, h), P(-a, a, h)];
+    const left = [P(-a, a, h), P(a, a, h), P(a, a, 0), P(-a, a, 0)];
+    const right = [P(a, a, h), P(a, -a, h), P(a, -a, 0), P(a, a, 0)];
+    const col = kind === 'on' ? ['var(--isotop)', 'var(--isol)', 'var(--isor)'] : ['var(--ctop)', 'var(--cl)', 'var(--cr)'];
+    const line = kind === 'on' ? {} : {stroke: 'var(--cline)', 'stroke-width': 1.6, 'stroke-linejoin': 'round'};
+    el('polygon', Object.assign({points: poly(left), fill: col[1]}, line), g);
+    el('polygon', Object.assign({points: poly(right), fill: col[2]}, line), g);
+    el('polygon', Object.assign({points: poly(top), fill: col[0]}, line), g);
+    if (glyph && glyphOpacity > 0) {
+      // the glyph lies on the top face: its x axis runs up and to the right along one ground axis, its y axis down and to the
+      // right along the other, so it reads like a sign painted on the block
+      const b = a * 0.62, k = (2 * b) / 24, [ex, ey] = P(-b, b, h);
+      el('use', {href: '#g-' + glyph, width: 24, height: 24, class: kind === 'on' ? 'glyph' : 'fg', opacity: glyphOpacity.toFixed(3),
+        transform: `matrix(${(IC * k).toFixed(4)} ${(-IS * k).toFixed(4)} ${(IC * k).toFixed(4)} ${(IS * k).toFixed(4)} ${f1(ex)} ${f1(ey)})`}, g);
+    }
+  }
+  // a path through points, walked by arc length
+  function walker(pts) {
+    const seg = []; let L = 0;
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push([L, l]); L += l; }
+    return {L, at(s) {
+      s = Math.max(0, Math.min(L, s));
+      let i = seg.findIndex(([a, l]) => s <= a + l); if (i < 0) i = seg.length - 1;
+      const k = seg[i][1] ? (s - seg[i][0]) / seg[i][1] : 0;
+      return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
+    }, dist(p) { // arc length of the vertex nearest to p
+      let best = 0, bd = 1e9, acc = 0;
+      pts.forEach((q, i) => { if (i) acc += seg[i - 1][1]; const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; best = acc; } });
+      return best;
+    }};
+  }
+  const road = (g, pts, dash) => el('polyline', Object.assign({points: poly(pts), stroke: 'var(--orbit)', 'stroke-width': 12, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, dash ? {'stroke-dasharray': '16 12', 'stroke-linecap': 'butt', 'stroke-width': 8} : {}), g);
+  // one satellite riding the road, with a shadow on the ground and a short trail
+  function satellite(g) {
+    const sh = el('ellipse', {rx: 9, ry: 4.5, fill: 'var(--orbit2)', opacity: .5}, g);
+    const dots = trailDots(g, 6, 7);
+    return function (w, s, op) {
+      const [x, y] = w.at(s);
+      sh.setAttribute('cx', f1(x)); sh.setAttribute('cy', f1(y + 2)); sh.setAttribute('opacity', (0.45 * op).toFixed(3));
+      dots.forEach((d, i) => { const [dx, dy] = w.at(s - i * 8); d.setAttribute('cx', f1(dx)); d.setAttribute('cy', f1(dy - 12)); d.setAttribute('opacity', ((1 - i * 0.15) * op).toFixed(3)); });
+    };
+  }
+  // a block that lifts when the satellite arrives, and for a conditional stage grows up from a flat seed
+  function station(gBlocks, gLab, x, y, kind, glyph, lines, side) {
+    const s = {x, y, kind, glyph, g: el('g', {}, gBlocks)};
+    if (side === 'right') multiline(gLab, x + 56, y - 8 - (lines.length - 1) * 9.5, lines, 'isolab', 'start');
+    else multiline(gLab, x, side === 'below' ? y + 58 : y - 78 - (lines.length - 1) * 19, lines, 'isolab', 'middle');
+    return s;
+  }
+  function drawStation(s, grow, lift) {
+    const h = s.kind === 'on' ? 34 : 5 + 29 * grow;
+    block(s.g, s.x, s.y - 12 * lift, 26, h, s.kind, s.glyph, s.kind === 'on' ? 1 : ease((grow - 0.4) / 0.6));
+  }
+  const bump = d => d > -10 && d < 70 ? Math.sin(Math.PI * (d + 10) / 80) : 0;
+
+  // ---------- Define: seven stations on a zigzag road ----------
+  {
+    const svg = document.getElementById('pd-art');
+    const gR = el('g', {}, svg), gP = el('g', {}, svg), gSat = el('g', {}, svg), gB = el('g', {}, svg), gL = el('g', {}, svg);
+    const def = [['on', 'scan', ['Workspace', 'Scan']], ['cond', 'tree', ['Codebase', 'Analysis']], ['on', 'requirements', ['Requirements', 'Analysis']],
+                 ['cond', 'stories', ['User', 'Stories']], ['on', 'plan', ['Delivery', 'Planning']], ['cond', 'layers', ['Solution', 'Design']], ['cond', 'breakdown', ['Work', 'Breakdown']]];
+    const st = def.map(([k, g, l], i) => { const x = 150 + i * 150, y = i % 2 ? 236 : 149; return {x, y, k, g, l, side: i % 2 ? 'below' : 'above'}; });
+    const entry = [st[0].x - 150 * 0.8, st[0].y + 87 * 0.8], exit = [st[6].x + 150 * 0.75, st[6].y + 87 * 0.75];
+    const pts = [entry, ...st.map(s => [s.x, s.y]), exit];
+    road(gR, [entry, [st[0].x, st[0].y]], true);
+    road(gR, st.map(s => [s.x, s.y]));
+    road(gR, [[st[6].x, st[6].y], exit], true);
+    st.forEach(s => pad(gP, s.x, s.y, 36));
+    const w = walker(pts), sat = satellite(gSat);
+    const stations = st.map(s => Object.assign(station(gB, gL, s.x, s.y, s.k, s.g, s.l, s.side), {at: w.dist([s.x, s.y])}));
+    window.drawDefine = function (t) {
+      const T = 0.84, p = clamp(t / T), s = w.L * p;
+      const settle = 1 - ease((t - 0.88) / 0.1);
+      sat(w, s, ease(t / 0.03) * (1 - ease((p - 0.96) / 0.04)));
+      for (const st of stations) drawStation(st, ease((s - st.at + 16) / 34) * settle, bump(s - st.at));
+    };
+    drawDefine(0.62);
+  }
+
+  // ---------- Deliver: a loop of per-unit stations, then Build and Verify ----------
+  {
+    const svg = document.getElementById('pv-art');
+    const gR = el('g', {}, svg), gP = el('g', {}, svg), gSat = el('g', {}, svg), gB = el('g', {}, svg), gL = el('g', {}, svg);
+    const CX = 480, CY = 250, RX = 250, RY = 140;
+    const E = a => [CX + RX * Math.cos(rad(a)), CY + RY * Math.sin(rad(a))];
+    const A0 = 150, AX = 40 + 720; // enter the loop at A0, leave it after the second lap
+    const ring = []; for (let a = A0; a <= AX; a += 3) ring.push(E(a));
+    const out = E(AX), b13 = [out[0] + 130, out[1] + 75];
+    const entry = [E(A0)[0] - 110, E(A0)[1] + 64];
+    el('ellipse', {cx: CX, cy: CY, rx: RX, ry: RY, stroke: 'var(--orbit)', 'stroke-width': 12}, gR);
+    road(gR, [entry, E(A0)], true);
+    road(gR, [out, b13]);
+    // the loop repeats for each unit of work
+    el('path', {d: `M${CX + 96} ${CY - 22} A 104 58 0 1 1 ${CX + 60} ${CY - 50}`, stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', 'marker-end': 'url(#arr)'}, gR);
+    txt(gR, CX, CY + 2, 'repeats for each', 'acc', 'middle');
+    txt(gR, CX, CY + 22, 'unit of work', 'acc', 'middle');
+    const def = [[195, 'cond', 'domain', ['Functional', 'Design'], 'above'], [240, 'cond', 'nfr', ['Non-Functional', 'Requirements'], 'above'],
+                 [285, 'cond', 'tune', ['Non-Functional Requirements', 'Design'], 'above'], [330, 'cond', 'server', ['Infrastructure', 'Design'], 'above'], [15, 'on', 'code', ['Implementation'], 'right']];
+    const path = [entry, ...ring, b13];
+    const w = walker(path), sat = satellite(gSat);
+    const stations = [];
+    for (const [a, k, g, l, side] of def) {
+      const [x, y] = E(a); pad(gP, x, y, 36);
+      // arc length of the first and the second pass over this station
+      const d1 = w.dist(E(a)), lapLen = w.dist(E(a + 360)) - d1;
+      stations.push(Object.assign(station(gB, gL, x, y, k, g, l, side), {at: [d1, d1 + lapLen]}));
+    }
+    pad(gP, b13[0], b13[1], 36);
+    stations.push(Object.assign(station(gB, gL, b13[0], b13[1], 'on', 'testing', ['Build and Verify'], 'right'), {at: [w.dist(b13)]}));
+    window.drawDeliver = function (t) {
+      const T = 0.88, p = clamp(t / T), s = w.L * p;
+      const settle = 1 - ease((t - 0.9) / 0.08);
+      sat(w, s, ease(t / 0.03) * (1 - ease((t - 0.9) / 0.06)));
+      for (const st of stations) {
+        const grow = ease((s - st.at[0] + 16) / 34) * settle;
+        drawStation(st, grow, Math.max(...st.at.map(a => bump(s - a))));
+      }
+    };
+    drawDeliver(0.86);
+  }
+
+  // ---------- practices banner, animated: a satellite runs one lap of the tile orbit per loop, and each tile it reaches grows a little ----------
+  // Moving all sixteen tiles every frame made the animated WebP more than twice the size budget; only the satellite and one or two tiles change per frame here.
+  {
+    const svg = document.getElementById('p-art'), CX = 950, CY = 160, RX = 196, RY = 118, S = 38;
+    el('ellipse', {cx: CX, cy: CY, rx: RX + 42, ry: RY + 30, stroke: 'var(--orbit)', 'stroke-width': 2, 'stroke-dasharray': '6 8'}, svg);
+    el('ellipse', {cx: CX, cy: CY, rx: RX, ry: RY, stroke: 'var(--orbit)', 'stroke-width': 2}, svg);
+    el('circle', {cx: CX, cy: CY, r: 12, fill: 'var(--accent)'}, svg);
+    const pt = deg => [CX + RX * Math.cos(rad(deg)), CY + RY * Math.sin(rad(deg))];
+    const trail = trailDots(svg, 6, 6.5);
+    const glyphs = ['elicitation', 'requirements', 'traceability', 'personas', 'stories', 'impact', 'plan', 'breakdown', 'domain', 'nfr', 'testing', 'approval', 'change', 'right-size', 'security', 'property'];
+    // each tile sits in its own group centered on the orbit point: the tile is drawn around (0, 0), and the group is moved and
+    // scaled, so the tile's own offset of half its size is kept and its center stays on the orbit
+    const tiles = glyphs.map((g, i) => { const a = 180 + i * 360 / glyphs.length, [x, y] = pt(a); const c = el('g', {}, svg); tile(c, -S / 2, -S / 2, S, g); return {a, x, y, c}; });
+    const wrap = d => ((d % 360) + 540) % 360 - 180;
+    window.drawPractices = function (t) {
+      const head = 180 - 11 + 360 * t;
+      trail.forEach((d, i) => { const [x, y] = pt(head - i * 3.5); d.setAttribute('cx', f1(x)); d.setAttribute('cy', f1(y)); });
+      for (const s of tiles) {
+        const d = wrap(head - s.a), g = d < -4 ? 0 : d < 3 ? ease((d + 4) / 7) : d < 14 ? 1 : ease(1 - (d - 14) / 18);
+        s.c.setAttribute('transform', `translate(${s.x.toFixed(2)} ${s.y.toFixed(2)}) scale(${(1 + 0.18 * g).toFixed(3)})`);
+      }
+    };
+    drawPractices(0);
+  }
+
+  // ---------- icons ----------
+  for (const item of document.querySelectorAll('.icon')) {
+    const s = el('svg', {width: 32, height: 32, viewBox: '0 0 32 32'}, item);
+    tile(s, 0, 0, 32, item.id.replace('icon-', ''));
+  }
+})();
+</script>
+</body>
+</html>

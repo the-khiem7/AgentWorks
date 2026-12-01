@@ -1,0 +1,10 @@
+/* AgentWorks README pictures. Tokens for light and dark; the contract with fd render is unchanged from the frontdoor starter. */
+:root { --paper:#F4F5F9; --ink:#15172E; --muted:#4D5170; --orbit:#C3C7DE; --accent:#4B3FD1; --soft:#E4E2FB; --orbit2:#8F94B8; --cardline:#D3D6E6; --tile:#4B3FD1; --glyph:#FFFFFF; --card:#FFFFFF; --warn:#B4400B; --warnsoft:#FDEEE3; --isotop:#6C61E8; --isol:#4B3FD1; --isor:#3A2FAE; --ctop:#FFFFFF; --cl:#E6E8F2; --cr:#D2D6E7; --cline:#8F94B8; }
+html[data-theme="dark"] { --paper:#0C0E1C; --ink:#E8E9F7; --muted:#A2A6C4; --orbit:#2E3354; --accent:#9A92FF; --soft:#221F4A; --orbit2:#4C5280; --cardline:#262A45; --tile:#6C62F0; --glyph:#FFFFFF; --card:#151830; --warn:#FF9A5C; --warnsoft:#33200F; --isotop:#8B83FF; --isol:#6C62F0; --isor:#5148C9; --ctop:#232848; --cl:#1A1E3A; --cr:#14172E; --cline:#6E7499; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #888; }
+.sheet { width: max-content; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.item {
+  zoom: 2; position: relative; overflow: hidden;
+  font-family: "Red Hat Text", sans-serif; color: var(--ink); background: var(--paper);
+}

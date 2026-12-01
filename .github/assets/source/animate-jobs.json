@@ -1,0 +1,9 @@
+[
+  {"source": "assets/source/readme.html", "root": "assets", "out": "assets", "item": "banner", "name": "banner", "call": "drawBanner({v})", "motion": "loop", "frames": 120, "fps": 10, "quality": 62, "size": "1920x672"},
+  {"source": "assets/source/readme.html", "root": "assets", "out": "assets", "item": "get-started", "name": "get-started", "call": "drawGetStarted({v})", "motion": "loop", "frames": 48, "fps": 16, "quality": 70, "size": "1920x704"},
+  {"source": "assets/source/readme.html", "root": "assets", "out": "assets", "item": "skills", "name": "skills", "call": "drawSkills({v})", "motion": "loop", "frames": 96, "fps": 12, "quality": 66, "size": "1920x800"},
+  {"source": "assets/source/readme.html", "root": "assets", "out": "assets", "item": "what", "name": "what", "call": "drawWhat({v})", "motion": "loop", "frames": 120, "fps": 15, "quality": 66, "size": "1920x608"},
+  {"source": "assets/source/readme.html", "root": "assets", "out": "assets", "item": "phase-define", "name": "phase-define", "call": "drawDefine({v})", "motion": "loop", "frames": 120, "fps": 15, "quality": 66, "size": "1920x544"},
+  {"source": "assets/source/readme.html", "root": "assets", "out": "assets", "item": "phase-deliver", "name": "phase-deliver", "call": "drawDeliver({v})", "motion": "loop", "frames": 180, "fps": 15, "quality": 66, "size": "1920x752"},
+  {"source": "assets/source/readme.html", "root": "assets", "out": "assets", "item": "practices", "name": "practices", "call": "drawPractices({v})", "motion": "loop", "frames": 120, "fps": 12, "quality": 62, "size": "1920x512"}
+]
